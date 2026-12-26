@@ -28,4 +28,6 @@ func process(_delta: float ) -> PlayerState:
 
 func physics_process(_delta: float) -> PlayerState:
 	player.velocity.x = player.direction.x * player.move_speed
+	if player.is_on_floor() == false:
+		return fall
 	return next_state
