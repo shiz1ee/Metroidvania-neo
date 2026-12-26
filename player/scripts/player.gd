@@ -1,5 +1,8 @@
 class_name Player extends CharacterBody2D
+#region /// export variables
+@export var move_speed : float = 150
 
+#endregion
 
 #region /// State machine variables
 var states : Array[ PlayerState ]
@@ -11,7 +14,7 @@ var previous_state : PlayerState:
 
 #region /// standard variables
 var direction : Vector2 = Vector2.ZERO
-var gravity : float = 9.8
+var gravity : float = 980
 #endregion
 
 func _ready() -> void:
@@ -19,12 +22,16 @@ func _ready() -> void:
 	pass
 
 func _process( _delta: float) -> void:
+	update_direction()
 	change_state( current_state.process( _delta) )
 	pass
 
 
 
 func _physics_process( _delta: float) -> void:
+	velocity.y += gravity * _delta
+	move_and_slide()
+	change_state( current_state.physics_process( _delta ) )
 	pass
 
 func initialize_states() -> void:
@@ -42,6 +49,8 @@ func initialize_states() -> void:
 	
 	change_state( current_state )
 	current_state.enter()
+	$Label.text = current_state.name
+	pass
 
 
 func change_state( new_state : PlayerState ) -> void:
@@ -55,6 +64,17 @@ func change_state( new_state : PlayerState ) -> void:
 	
 	states.push_front( new_state )
 	current_state.enter()
-	
 	states.resize( 3 )
+	$Label.text = current_state.name
+	pass
+
+func _unhandled_input(event: InputEvent) -> void:
+	change_state( current_state.handle_intput( event ))
+
+func update_direction() -> void:
+	#var prev_direction : Vector2 = direction
+	
+	direction = Input.get_vector( "left", "right", "up", "down")
+	
+	
 	pass

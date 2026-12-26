@@ -5,26 +5,26 @@ var player : Player
 var next_state : PlayerState
 
 #region /// state references
-# reff to all other states
+@onready var idle: PlayerStateIdle = %Idle
+@onready var run: PlayerStateRun = %Run
+@onready var jump: PlayerStateJump = %Jump
+@onready var fall: PlayerStateFall = %Fall
+
 #endregion
 
 func init() -> void:
-	print("init! ", name)
 	pass
 
 func enter() -> void:
-	print("enter: ", name)
 	pass
 
 
 
 func exit() -> void:
-	print("exit: ", name)	
 	pass
 
 
 func handle_intput( _event : InputEvent ) -> PlayerState:
-	print("input: ", name)
 	return next_state
 
 
