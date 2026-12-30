@@ -1,4 +1,12 @@
 class_name Player extends CharacterBody2D
+
+#region /// on ready variables
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var collision_stand: CollisionShape2D = $CollisionStand
+@onready var collision_crouch: CollisionShape2D = $CollisionCrouch
+
+#endregion
+
 #region /// export variables
 @export var move_speed : float = 150
 
@@ -74,8 +82,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func update_direction() -> void:
 	#var prev_direction : Vector2 = direction
-	
 	direction = Input.get_vector( "left", "right", "up", "down")
-	
 	
 	pass
